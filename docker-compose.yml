@@ -25,15 +25,13 @@ services:
             - 'postgres_data:/var/lib/postgresql/data'
     web:
         build: ./
-        volumes:
-            - ./:/app
         ports:
             - '3000:3000'
         stdin_open: true
         tty: true
         environment:
             MINIO_URL: storage
-            DATABASE_URL: postgresql://shop_user:shop_password@db:5433/shop_db?schema=public
+            DATABASE_URL: postgresql://shop_user:shop_password@db:5432/shop_db?schema=public
             SECRET: secret
         container_name: web
         depends_on:
@@ -47,5 +45,3 @@ volumes:
 
 networks:
     default:
-        name: shop
-        external: true

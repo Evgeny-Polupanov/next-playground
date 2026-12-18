@@ -1,13 +1,16 @@
-FROM node:20-alpine
+FROM node:20-bookworm-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-COPY package*.json .
-
-RUN npm install
+COPY package*.json ./
+RUN npm ci
 
 COPY . .
+RUN npx prisma generate && npm run build
 
 EXPOSE 3000
 
-CMD ["npm", "run", "start:prod"]
+CMD ["npm", "run", "start"]

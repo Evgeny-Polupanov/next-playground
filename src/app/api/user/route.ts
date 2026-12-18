@@ -26,7 +26,7 @@ export async function DELETE() {
 
     await prisma.user.delete({ where: { id: user.id } });
 
-    cookies().delete('session');
+    (await cookies()).delete('session');
 
     return new Response('Successfully deleted user', { status: 200 });
 }

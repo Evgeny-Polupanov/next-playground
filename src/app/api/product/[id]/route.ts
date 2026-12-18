@@ -6,7 +6,7 @@ import prisma from '~/lib/prisma';
 
 export async function DELETE(
     _: NextRequest,
-    { params }: { params: { id: string } },
+    { params }: { params: Promise<{ id: string }> },
 ) {
     const session = await getSession(true);
 
@@ -18,7 +18,7 @@ export async function DELETE(
         return new Response('Forbidden', { status: 403 });
     }
 
-    const { id } = params;
+    const { id } = await params;
 
     const product = await prisma.product.findFirst({ where: { id } });
 
